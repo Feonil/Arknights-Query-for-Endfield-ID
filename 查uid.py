@@ -15,9 +15,17 @@ def get_endfield_uid():
     if not raw_token:
         try:
             with open("token.txt", "r", encoding="utf-8") as f:
-                content = f.read().strip()
-                token = content.split("token=")[-1] if "token=" in content else content
-                print(f"从文件读取token: {token[:20]}...")
+                lines = f.readlines()
+                # 读取长token（以token=开头的行）
+                for line in lines:
+                    line = line.strip()
+                    if line.startswith("token=") and not line.startswith("shortToken="):
+                        token = line.split("token=")[-1]
+                        print(f"从文件读取token: {token[:20]}...")
+                        break
+                else:
+                    print("token.txt中未找到有效token")
+                    return
         except:
             print("未找到token.txt文件")
             return
